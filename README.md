@@ -163,7 +163,7 @@ Os arquivos de origem ficam fora deste repositório, na pasta do projeto da AAIC
 - **Inscrição do astrolábio:** atributo `data-inscription` em `index.html`. O trecho em hex
   (`23 68 69 70 61 74 69 61`) decodifica para `#hipatia`. Quem abrir `aaic.com.br/#hipatia` vê uma nota
   escondida na seção da Hipátia da home; não é preciso nenhum link para ela.
-- **Discord:** falta o link de convite (e outras redes, se houver).
+- **Outras redes:** faltam links oficiais de outras redes (como LinkedIn), se houver.
 - **Eventos:**
   - A UFFEST (14/03) já aconteceu: atualizar a data ou trocar o destaque.
   - Os "Saber mais" apontam para o Instagram até cada evento ter um link próprio.
