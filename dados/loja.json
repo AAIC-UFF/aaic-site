@@ -5,11 +5,9 @@
       "nome": "Camisa da AAIC",
       "chamada": "a camisa da AAIC",
       "descricao": "a camisa oficial da AAIC, com Hipátia nas costas",
-      "status": "pre-venda",
+      "status": "vendas-encerradas",
       "imagem": "camisa-aaic",
-      "alt": "Costas da camisa preta da AAIC: Hipátia diante do círculo rúnico, o título Hipátia de Alexandria, o ano 1998 e três janelas de busca.",
-      "link": "https://forms.gle/ZE8Q34ijS3tJk1YFA",
-      "cta": "Garantir a camisa"
+      "alt": "Costas da camisa preta da AAIC: Hipátia diante do círculo rúnico, o título Hipátia de Alexandria, o ano 1998 e três janelas de busca."
     },
     {
       "id": "caneca",

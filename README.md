@@ -113,7 +113,7 @@ páginas estão em dia, rode com `--verificar`.
 
 | Arquivo | Campos | Status aceitos |
 |---|---|---|
-| `loja.json` | `id`, `nome`, `chamada` (como o produto aparece numa frase: "a camisa da AAIC", "os bottons"), `status`; opcionais: `descricao` (frase do card da home), `imagem`, `alt`, `link` (formulário ou página de compra), `cta` (texto do link no card da home) | `a-venda`, `pre-venda`, `em-breve`, `esgotado` |
+| `loja.json` | `id`, `nome`, `chamada` (como o produto aparece numa frase: "a camisa da AAIC", "os bottons"), `status`; opcionais: `descricao` (frase do card da home), `imagem`, `alt`, `link` (formulário ou página de compra), `cta` (texto do link no card da home) | `a-venda`, `pre-venda`, `em-breve`, `esgotado`, `vendas-encerradas` |
 | `campeonatos.json` | `id`, `nome`, `status`; opcionais: `frequencia`, `texto`, `resumo` (card da home), `imagem`, `alt`, `duotone`, `pendencia` (vira `TODO(identidade)`), `link` (`{"rotulo", "url"}`), `artigo` ("o", padrão; ou "a") | `inscricoes-abertas`, `em-andamento`, `em-breve`, `encerrado` |
 | `times.json` | `id`, `nome`, `icone` (pictograma do `icons.svg`: `p-futsal`, `p-basquete`, `p-volei`, `p-handebol`, `p-esports`, `p-cheer`), `status`; opcionais: `detalhe` (ex.: "Masculino e feminino"), `foto`, `alt` | `treinos-abertos`, `seletiva-aberta`, `em-atividade`, `em-breve` |
 
