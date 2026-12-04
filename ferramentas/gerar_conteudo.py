@@ -27,6 +27,7 @@ STATUS_PRODUTO = {
     "pre-venda": ("Pré-venda", True),
     "em-breve": ("Em breve", False),
     "esgotado": ("Esgotado", False),
+    "vendas-encerradas": ("Vendas encerradas", False),
 }
 STATUS_CAMPEONATO = {
     "inscricoes-abertas": ("Inscrições abertas", True),
@@ -72,6 +73,13 @@ def junta(itens):
     if len(itens) <= 1:
         return "".join(itens)
     return ", ".join(itens[:-1]) + " e " + itens[-1]
+
+
+def de(texto):
+    for artigo, contracao in (("as ", "das "), ("os ", "dos "), ("a ", "da "), ("o ", "do ")):
+        if texto.startswith(artigo):
+            return contracao + texto[len(artigo):]
+    return "de " + texto
 
 
 def por_extenso(n):
@@ -208,15 +216,22 @@ def produto_card(p, versao):
 
 def loja_aviso(produtos):
     venda = frase_em_venda(produtos)
+    encerrados = [p["chamada"] for p in produtos if p["status"] == "vendas-encerradas"]
     tem_em_breve = any(p["status"] == "em-breve" for p in produtos)
-    if not venda:
-        frase = "Os produtos ainda não estão à venda."
-    elif tem_em_breve:
-        grupos = len({p["status"] for p in produtos if p["status"] in EM_VENDA})
-        frase = (f"{venda} e os outros produtos chegam em breve." if grupos == 1
-                 else f"{venda}. Os outros produtos chegam em breve.")
+    if venda:
+        if tem_em_breve:
+            grupos = len({p["status"] for p in produtos if p["status"] in EM_VENDA})
+            frase = (f"{venda} e os outros produtos chegam em breve." if grupos == 1
+                     else f"{venda}. Os outros produtos chegam em breve.")
+        else:
+            frase = f"{venda}."
+    elif encerrados:
+        base = f"As vendas {junta(de(c) for c in encerrados)} foram encerradas"
+        frase = f"{base} e os outros produtos chegam em breve." if tem_em_breve else f"{base}."
+    elif any(p["status"] == "esgotado" for p in produtos):
+        frase = "Não há produtos à venda no momento."
     else:
-        frase = f"{venda}."
+        frase = "Os produtos ainda não estão à venda."
     return [f'<p class="store-cta-text">{esc(frase)} Acompanhe os lançamentos pelo Instagram da atlética.</p>']
 
 
@@ -224,7 +239,11 @@ def loja_meta(produtos):
     nomes = junta([produtos[0]["nome"]] + [minuscula(p["nome"]) for p in produtos[1:]]) if produtos else ""
     texto = f"Loja da {INSTITUICAO}: {minuscula(nomes)}." if nomes else f"Loja da {INSTITUICAO}."
     venda = frase_em_venda(produtos)
-    return texto + (f" {venda}." if venda else " Em breve.")
+    if venda:
+        return f"{texto} {venda}."
+    if any(p["status"] in ("vendas-encerradas", "esgotado") for p in produtos):
+        return f"{texto} Novos lançamentos em breve."
+    return f"{texto} Em breve."
 
 
 def indice_abertura(produtos):
@@ -286,9 +305,15 @@ def indice_loja(produtos, versao):
         padrao = "Comprar agora" if destaque["status"] == "a-venda" else "Garantir na pré-venda"
         cta = destaque.get("cta") or padrao
     else:
-        todos = [p["chamada"] for p in produtos if p["status"] == "em-breve"]
-        texto = (f'{maiuscula(junta(todos))} {"vem" if len(todos) == 1 else "vêm"} aí.' if todos
-                 else "Os produtos da atlética aparecem aqui.")
+        if destaque["status"] == "vendas-encerradas":
+            sujeito = destaque.get("descricao") or destaque["chamada"]
+            texto = f'As vendas {de(sujeito)}{"," if "," in sujeito else ""} estão encerradas.'
+            if em_breve:
+                texto += f' {maiuscula(junta(em_breve))} {"vem" if len(em_breve) == 1 else "vêm"} aí.'
+        else:
+            todos = [p["chamada"] for p in produtos if p["status"] == "em-breve"]
+            texto = (f'{maiuscula(junta(todos))} {"vem" if len(todos) == 1 else "vêm"} aí.' if todos
+                     else "Os produtos da atlética aparecem aqui.")
         cta = "Ver produtos"
     com_imagem = destaque if destaque.get("imagem") else next((p for p in produtos if p.get("imagem")), None)
     midia = None
